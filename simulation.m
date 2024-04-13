@@ -40,7 +40,7 @@ M = matlabFunction(V,'vars',{'t','Y'});
 
 initCond = [pi/2 0 pi/2 0];
 sols = ode45(M,0:20,initCond);
-
+%deval !!
 [~,S]=size(sols.y);
 
 
