@@ -56,6 +56,9 @@ fanimator(@(t) plot(x_2(t),y_2(t),'go','MarkerSize',m_2*10,'MarkerFaceColor','r'
 fanimator(@(t) plot([x_1(t) x_2(t)],[y_1(t) y_2(t)],'r'));
 
 
+
+
+
 fanimator(@(t) text(-0.3,0.3,"Timer: "+num2str(t,2)));
 hold off;
 %playAnimation;
