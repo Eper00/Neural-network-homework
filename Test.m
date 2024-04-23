@@ -1,7 +1,7 @@
 % LSTM modell kiértékelése a tesztelési adatokon
 clear Y_pred Y_test;
 close;
-initcond=[pi/3,0,pi/3,0];
+initcond=finalstate;
 Y_test=simulate_once(initcond);
 Y_test=Y_test';
 S=size(Y_test,1);
