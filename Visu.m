@@ -1,6 +1,5 @@
-function Visu(init)
-[net,final]=Collect_and_train(init);
-[~,Y_test,Y_pred]=Pred(final,net);
+function Visu(Y_test,Y_pred)
+
 
 
 
@@ -24,6 +23,9 @@ for i = 1:size(Y_pred, 2)
     
     plot(x_11, y_11, 'ro', 'MarkerSize', m_1*10, 'MarkerFaceColor', 'r');
     hold on;
+    xlabel("x koordináta");
+    ylabel("y koordináta");
+    grid on;
     plot([0, x_11], [0, y_11], 'r-');
     plot(x_21, y_21, 'go', 'MarkerSize', m_2*10, 'MarkerFaceColor', 'r');
     plot([x_11, x_21], [y_11, y_21], 'r');

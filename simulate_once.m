@@ -1,6 +1,3 @@
-
-
-
 function data =run_simulation(initCond)
 syms theta_1(t) theta_2(t) L_1 L_2 m_1 m_2 g
 syms T_1 T_2

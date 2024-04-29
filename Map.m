@@ -1,35 +1,39 @@
 clear;
-mappoints=10;
-Errors=zeros(1,mappoints);
-
-initpoints=zeros(2,mappoints);
-
-for i=1:mappoints
+close all;
 init=[rand*pi-pi/2,0,rand*pi-pi/2,0];
-initpoints(1,i)=init(1);
-initpoints(2,i)=init(3);
-
-
 [net,final]=Collect_and_train(init);
-[preder,~,~]=Pred(final,net);
-Errors(1,i)=preder;
-clear  net preder;
-end
+[Ytest,Ypred]=Pred(final,net);
+
+t=size(Ytest,2);
+Ytest(1,:)=Ytest(1,:)*180/pi;
+Ytest(3,:)=Ytest(3,:)*180/pi;
+Ypred(1,:)=Ypred(1,:)*180/pi;
+Ypred(3,:)=Ypred(3,:)*180/pi;
+
+
+
+subplot(2,2,1);
+hold on;
 grid on;
-Matrix=[];
-Matrix(1,:)=initpoints(1,:);
-Matrix(2,:)=initpoints(2,:);
-Matrix(1,:)=Matrix(1,:)*180/pi;
-Matrix(2,:)=Matrix(2,:)*180/pi;
-Matrix(3,:)=Errors;
+plot(1:t,Ytest(1,:),'r');
+plot(1:t,Ypred(1,:),'b');
+ylabel("Az inga kitérése [°]");
+xlabel("Az idő");
+s=num2str(init*180/pi);
+title(s," kötött inga");
+hold off;
 
-
-
-%%
-columnselected=5;
-
-Matrix(1,:)=Matrix(1,:)*pi/180;
-Matrix(2,:)=Matrix(2,:)*pi/180;
-Visu([Matrix(1,columnselected),0,Matrix(2,columnselected),0])
-plot3(Matrix(1,:),Matrix(2,:),Matrix(3,:),'o');
+subplot(2,2,2);
+hold on;
 grid on;
+plot(1:t,Ytest(3,:),'r');
+plot(1:t,Ypred(3,:),'b');
+ylabel("Az inga kitérése [°]");
+xlabel("Az idő");
+title(s,"nem kötött inga");
+Ytest(1,:)=Ytest(1,:)*pi/180;
+Ytest(3,:)=Ytest(3,:)*pi/180;
+Ypred(1,:)=Ypred(1,:)*pi/180;
+Ypred(3,:)=Ypred(3,:)*pi/180;
+subplot(2,2,3);
+Visu(Ytest,Ypred);

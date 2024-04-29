@@ -1,28 +1,21 @@
-
-
-Errors=zeros(1,mappoints);
-mappoints=20;
-initpoints=zeros(2,mappoints);
+clear;
+mappoints=1;
 
 for i=1:mappoints
 init=[rand*pi-pi/2,0,rand*pi-pi/2,0];
-initpoints(1,i)=init(1);
-initpoints(2,i)=init(3);
-
-
 [net,final]=Collect_and_train(init);
-[preder,~,~]=Pred(final,net);
-Errors(1,i)=preder;
+[Ytest,Ypred]=Pred(final,net);
+
 clear  net preder;
 end
-plot3(initpoints(1,:),initpoints(2,:),Errors,"o");
+t=size(Ytest,2);
 grid on;
-Matrix=[];
-Matrix(1,:)=initpoints(1,:);
-Matrix(2,:)=initpoints(2,:);
-Matrix(3,:)=Errors;
-%%
-columnselected=19;
-Visu([Matrix(1,columnselected),0,Matrix(2,columnselected),0])
-Matrix(1,:)=Matrix(1,:)*180/pi;
-Matrix(2,:)=Matrix(2,:)*180/pi;
+hold on;
+plot(1:t,Ytest(1,:),'r');
+%plot(1:t,Ytest(3,:),'r');
+plot(1:t,Ypred(1,:),'b');
+%plot(1:t,Ypred(3,:),'b');
+ylabel("Az inga kitérése [°]");
+xla
+
+
