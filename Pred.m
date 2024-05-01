@@ -1,11 +1,10 @@
 % LSTM modell kiértékelése a tesztelési adatokon
-function [test,pred]=Pred(finalstate,netLSTM)
+function [Y_test,Y_pred]=Pred(finalstate,netLSTM)
 initcond=finalstate;
-Y_test=simulate_once(initcond);
+Y_test=Simulate_once(initcond);
 Y_test=Y_test';
 S=size(Y_test,1);
 Y_pred=zeros(S,4);
-C=zeros(S,4);
 netLSTM=resetState(netLSTM);
 Y_pred(1,:)=initcond;
     for t=2:S
@@ -15,8 +14,5 @@ Y_pred(1,:)=initcond;
     end
 Y_pred=Y_pred';
 Y_test=Y_test';
-
-test=Y_test;
-pred=Y_pred;
 end
 

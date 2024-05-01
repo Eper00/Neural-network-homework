@@ -1,51 +1,42 @@
 % Adatok betöltése
-function [netLSTM,finalstate]=Collect_and_Train(init)
-
-initpoints=1;
-X_train=cell(initpoints,1);
-Y_train=cell(initpoints,1);
+function [netLSTM,finalstate] =Collect_and_train(init)
+data=Simulate_once(init);
 
 
+X_train=data(:,1:end-1)';
+Y_train=data(:,2:end)';
+num_hidden_units=488;
+section_depth=2;
+mini_batch_size=68080;
 
 
 
 
-data=simulate_once(init)';
+input_size = size(X_train, 2); % Az állapotvektor mérete
+output_size = size(X_train, 2); % Az oszlopvektor mérete megegyezik az állapotvektor méretével
 
-X_train{1}=data(1:end-1,:);
-Y_train{1}=data(2:end,:);
+layers = sequenceInputLayer(input_size);
+for i = 1:section_depth
+    layers = [layers;lstmLayer(num_hidden_units,OutputMode="sequence")];
+end
 
 
-% Az állapotok eltolva egy időegységgel
-
-% LSTM modell létrehozása
-input_size = size(X_train{1}, 2); % Az állapotvektor mérete
-num_hidden_units = 250; % Rejtett egységek száma
-output_size = size(X_train{1}, 2); % Az oszlopvektor mérete megegyezik az állapotvektor méretével
 layers = [ 
-    sequenceInputLayer(input_size)
-    lstmLayer(num_hidden_units)
+    layers
     fullyConnectedLayer(output_size)];
-
-
-
-
-
 
 % Tanítási beállítások
 options = trainingOptions("adam", ...
-    MaxEpochs=100, ...
-    MiniBatchSize=10,...
-    Verbose=false);
+    InitialLearnRate=0.01,...
+    MaxEpochs=200, ...
+    MiniBatchSize=mini_batch_size,...
+    Verbose=false, ...
+    Plots="training-progress");
+
+netLSTM = trainnet(X_train,Y_train,layers,"mse",options);
+finalstate=data(:,end);
 
 
-% LSTM modell tanítása
-
-
-netLSTM = trainnet(X_train, Y_train, layers,"mse",options);
-finalstate=X_train{1}(end,:);
-
-end
 
 
 

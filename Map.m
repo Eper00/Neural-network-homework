@@ -1,6 +1,6 @@
 clear;
 close all;
-init=[rand*pi-pi/2,0,rand*pi-pi/2,0];
+init=[pi/3,0,pi/3,0];
 [net,final]=Collect_and_train(init);
 [Ytest,Ypred]=Pred(final,net);
 
@@ -35,5 +35,5 @@ Ytest(1,:)=Ytest(1,:)*pi/180;
 Ytest(3,:)=Ytest(3,:)*pi/180;
 Ypred(1,:)=Ypred(1,:)*pi/180;
 Ypred(3,:)=Ypred(3,:)*pi/180;
-subplot(2,2,3);
-Visu(Ytest,Ypred);
+%subplot(2,2,3);
+%Visu(Ytest,Ypred);
