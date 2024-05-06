@@ -36,5 +36,5 @@ eqn_2 = subs(eqRed_2);
 M = matlabFunction(V,'vars',{'t','Y'});
 
 sols = ode45(M,1:10,initCond);
-data=deval(sols,1:0.1:10);
+data=deval(sols,1:0.01:10);
 end

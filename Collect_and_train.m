@@ -3,13 +3,18 @@ function [netLSTM,finalstate] =Collect_and_train(init)
 data=Simulate_once(init);
 
 
-X_train=data(:,1:end-1)';
-Y_train=data(:,2:end)';
-num_hidden_units=488;
+X_train=data(:,1:end-1);
+Y_train=data(:,2:end);
+
+
+num_hidden_units=250;
 section_depth=2;
-mini_batch_size=68080;
+mini_batch_size=100;
 
-
+X_val=X_train(:,floor(0.9*end):end)';
+Y_val=Y_train(:,floor(0.9*end):end)';
+X_train=X_train(:,1:floor(0.9*end))';
+Y_train=Y_train(:,1:floor(0.9*end))';
 
 
 input_size = size(X_train, 2); % Az állapotvektor mérete
@@ -28,7 +33,9 @@ layers = [
 % Tanítási beállítások
 options = trainingOptions("adam", ...
     InitialLearnRate=0.01,...
-    MaxEpochs=200, ...
+    ValidationPatience=10,...
+    ValidationFrequency=1,...
+    MaxEpochs=100, ...
     MiniBatchSize=mini_batch_size,...
     Verbose=false, ...
     Plots="training-progress");

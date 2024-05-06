@@ -44,6 +44,5 @@ for i = 1:size(Y_pred, 2)
     axis([center_x - 3, center_x + 3, center_y - 3, center_y + 3]); 
     hold off;
     drawnow; 
-    pause(0.5); 
     end
 end
